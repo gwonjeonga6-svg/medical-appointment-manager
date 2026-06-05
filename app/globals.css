@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --scrollbar-thumb: #93c5fd;
+    --scrollbar-track: #eff6ff;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .bubble-user {
+    @apply bg-blue-600 text-white rounded-2xl rounded-br-sm px-4 py-3 max-w-[85%] ml-auto shadow-sm;
+  }
+
+  .bubble-ai {
+    @apply bg-white text-gray-800 rounded-2xl rounded-bl-sm px-4 py-3 max-w-[85%] shadow-sm border border-blue-100;
+  }
+
+  .slot-available {
+    @apply bg-green-50 border-2 border-green-200 text-green-700 hover:bg-green-100 hover:border-green-400 transition-all cursor-pointer rounded-lg px-2 py-1.5 text-xs font-medium;
+  }
+
+  .slot-suggested {
+    @apply bg-blue-500 border-2 border-blue-600 text-white hover:bg-blue-600 transition-all cursor-pointer rounded-lg px-2 py-1.5 text-xs font-semibold shadow-md ring-2 ring-blue-300 ring-offset-1;
+  }
+
+  .slot-booked {
+    @apply bg-gray-100 border-2 border-gray-200 text-gray-400 cursor-not-allowed rounded-lg px-2 py-1.5 text-xs font-medium;
+  }
+
+  .slot-selected {
+    @apply bg-indigo-600 border-2 border-indigo-700 text-white cursor-pointer rounded-lg px-2 py-1.5 text-xs font-semibold shadow-lg ring-2 ring-indigo-400 ring-offset-1;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
