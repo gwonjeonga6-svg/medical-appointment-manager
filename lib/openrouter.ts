@@ -8,10 +8,12 @@ export async function callOpenRouter(
   messages: Message[],
   signal?: AbortSignal
 ): Promise<string> {
+  // Remove any non-ASCII / non-ISO-8859-1 characters that break HTTP headers
+  const cleanKey = apiKey.replace(/[^\x20-\x7E]/g, '').trim()
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${apiKey}`,
+      Authorization: `Bearer ${cleanKey}`,
       'Content-Type': 'application/json',
       'HTTP-Referer': typeof window !== 'undefined' ? window.location.origin : 'https://medical-appointment.vercel.app',
       'X-Title': 'Medical Appointment Manager',
